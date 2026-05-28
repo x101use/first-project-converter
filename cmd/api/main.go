@@ -6,6 +6,7 @@ import (
 	"currency-converter/internal/cache"
 	"currency-converter/internal/client"
 	"currency-converter/internal/handler"
+	"currency-converter/internal/middleware"
 	"currency-converter/internal/service"
 	"currency-converter/internal/worker"
 	"log"
@@ -36,6 +37,9 @@ func main(){
 	go worker.Start(ctx)
 
 	r := chi.NewRouter()
+
+	r.Use(middleware.LoggerMiddleware)
+
 	r.Get("/convert", handler.ConvertHandler)
 	r.Get("/rates", handler.RatesHandler)
 	r.Get("/health", handler.HealthHandler)
