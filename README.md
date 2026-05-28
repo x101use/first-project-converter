@@ -1,4 +1,4 @@
-start: run ./cmd/api/
+start: go run ./cmd/api/
 
 endpoint:
 /convert
